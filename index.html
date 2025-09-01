@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>
+      Hare Ka Shara Seva Samiti, Bhanpura - Serving Humanity with Compassion
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "ngo-orange": "#ff9800",
+              "ngo-orange-light": "#ffb74d",
+              "ngo-orange-dark": "#f57c00",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .hero-bg {
+        background: linear-gradient(
+            135deg,
+            rgba(255, 152, 0, 0.9),
+            rgba(245, 124, 0, 0.8)
+          ),
+          url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><rect fill="%23f0f0f0" width="1000" height="600"/><circle fill="%23ff9800" opacity="0.1" cx="200" cy="150" r="80"/><circle fill="%23ff9800" opacity="0.1" cx="800" cy="400" r="120"/><circle fill="%23ff9800" opacity="0.1" cx="500" cy="300" r="60"/></svg>');
+        background-size: cover;
+        background-position: center;
+      }
+
+      .donation-highlight {
+        background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+        border: 2px solid #ff9800;
+      }
+
+      .pulse-animation {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .smooth-scroll {
+        scroll-behavior: smooth;
+      }
+
+      .qr-code {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Mobile optimizations */
+      @media (max-width: 768px) {
+        .hero-bg {
+          min-height: 100vh;
+          padding: 1rem;
+        }
+
+        .mobile-padding {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        .mobile-text {
+          font-size: 0.9rem;
+          line-height: 1.4;
+        }
+
+        .mobile-button {
+          padding: 12px 20px;
+          font-size: 16px;
+          min-height: 44px;
+        }
+
+        .mobile-card {
+          margin-bottom: 1rem;
+          padding: 1rem;
+        }
+      }
+
+      /* Touch-friendly buttons */
+      .touch-button {
+        min-height: 44px;
+        min-width: 44px;
+        touch-action: manipulation;
+      }
+
+      /* Better mobile form inputs */
+      .mobile-input {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 12px;
+      }
+
+      /* Mobile menu animation */
+      .mobile-menu-slide {
+        transition: all 0.3s ease-in-out;
+      }
+
+      /* Sticky donate button for mobile */
+      .sticky-donate {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+        box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+      }
+
+      @media (min-width: 768px) {
+        .sticky-donate {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="smooth-scroll">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <h1 class="text-lg md:text-xl font-bold text-ngo-orange">
+                HKSS Bhanpura
+              </h1>
+            </div>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-4">
+              <a
+                href="#home"
+                class="text-gray-700 hover:text-ngo-orange px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                >Home</a
+              >
+              <a
+                href="#about"
+                class="text-gray-700 hover:text-ngo-orange px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                >About Us</a
+              >
+              <a
+                href="#projects"
+                class="text-gray-700 hover:text-ngo-orange px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                >Projects</a
+              >
+              <a
+                href="#donate"
+                class="bg-ngo-orange text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-ngo-orange-dark transition-colors pulse-animation"
+                >Donate</a
+              >
+              <a
+                href="#contact"
+                class="text-gray-700 hover:text-ngo-orange px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                >Contact Us</a
+              >
+            </div>
+          </div>
+          <div class="md:hidden">
+            <button
+              id="mobile-menu-btn"
+              class="text-gray-700 hover:text-ngo-orange touch-button"
+            >
+              <svg
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="md:hidden hidden mobile-menu-slide">
+        <div class="px-4 pt-2 pb-3 space-y-1 bg-white shadow-lg">
+          <a
+            href="#home"
+            class="text-gray-700 hover:text-ngo-orange block px-3 py-3 rounded-md text-base font-medium touch-button"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="text-gray-700 hover:text-ngo-orange block px-3 py-3 rounded-md text-base font-medium touch-button"
+            >About Us</a
+          >
+          <a
+            href="#projects"
+            class="text-gray-700 hover:text-ngo-orange block px-3 py-3 rounded-md text-base font-medium touch-button"
+            >Projects</a
+          >
+          <a
+            href="#donate"
+            class="bg-ngo-orange text-white block px-3 py-3 rounded-md text-base font-medium touch-button"
+            >Donate</a
+          >
+          <a
+            href="#contact"
+            class="text-gray-700 hover:text-ngo-orange block px-3 py-3 rounded-md text-base font-medium touch-button"
+            >Contact Us</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Sticky Donate Button for Mobile -->
+    <a
+      href="#donate"
+      class="sticky-donate bg-ngo-orange text-white px-4 py-3 rounded-full font-bold shadow-lg pulse-animation touch-button"
+    >
+      💝 Donate
+    </a>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="hero-bg min-h-screen flex items-center justify-center text-white pt-16"
+    >
+      <div class="text-center px-4 max-w-4xl mx-auto">
+        <h1 class="text-3xl md:text-6xl font-bold mb-4 md:mb-6">
+          Hare Ka Shara Seva Samiti
+        </h1>
+        <h2 class="text-xl md:text-3xl mb-3 md:mb-4">Bhanpura</h2>
+        <p class="text-lg md:text-2xl mb-6 md:mb-8 font-light">
+          Serving Humanity with Compassion
+        </p>
+        <div
+          class="space-y-4 md:space-y-0 md:space-x-4 md:flex md:justify-center"
+        >
+          <a
+            href="#about"
+            class="inline-block bg-white text-ngo-orange px-6 py-3 md:px-8 rounded-full font-semibold hover:bg-gray-100 transition-colors mobile-button touch-button"
+            >Learn More</a
+          >
+          <a
+            href="#donate"
+            class="inline-block bg-ngo-orange-dark text-white px-6 py-3 md:px-8 rounded-full font-semibold hover:bg-orange-800 transition-colors pulse-animation mobile-button touch-button"
+            >Donate Now</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-12 md:py-16 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 mobile-padding">
+        <div class="text-center mb-8 md:mb-12">
+          <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
+            About Us
+          </h2>
+          <div class="w-24 h-1 bg-ngo-orange mx-auto"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+          <div class="mobile-card">
+            <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+              Our Story
+            </h3>
+            <p class="text-gray-600 mb-4 md:mb-6 leading-relaxed mobile-text">
+              Hare Ka Shara Seva Samiti, Bhanpura is a dedicated
+              non-governmental organization committed to serving humanity with
+              compassion and creating positive change in our community. Founded
+              with the vision of uplifting the underprivileged and marginalized
+              sections of society, we work tirelessly to bring hope and
+              opportunities to those who need it most.
+            </p>
+            <p class="text-gray-600 leading-relaxed mobile-text">
+              Our organization believes in the power of collective action and
+              community participation to address social challenges and create
+              sustainable solutions for a better tomorrow.
+            </p>
+          </div>
+          <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg mobile-card">
+            <div class="mb-4 md:mb-6">
+              <h4 class="text-lg md:text-xl font-bold text-ngo-orange mb-3">
+                🎯 Our Mission
+              </h4>
+              <p class="text-gray-600 mobile-text">
+                To empower communities through education, healthcare, and social
+                welfare initiatives while promoting equality and human dignity.
+              </p>
+            </div>
+            <div class="mb-4 md:mb-6">
+              <h4 class="text-lg md:text-xl font-bold text-ngo-orange mb-3">
+                👁️ Our Vision
+              </h4>
+              <p class="text-gray-600 mobile-text">
+                A society where every individual has access to basic
+                necessities, education, and opportunities for growth and
+                development.
+              </p>
+            </div>
+            <div>
+              <h4 class="text-lg md:text-xl font-bold text-ngo-orange mb-3">
+                💝 Our Values
+              </h4>
+              <p class="text-gray-600 mobile-text">
+                Compassion, Integrity, Transparency, Community Service, and
+                Sustainable Development.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-12 md:py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 mobile-padding">
+        <div class="text-center mb-8 md:mb-12">
+          <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
+            Our Projects
+          </h2>
+          <div class="w-24 h-1 bg-ngo-orange mx-auto mb-4"></div>
+          <p class="text-gray-600 max-w-2xl mx-auto mobile-text">
+            We work across multiple domains to create comprehensive impact in
+            our community
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div
+            class="bg-gray-50 p-4 md:p-6 rounded-lg hover:shadow-lg transition-shadow mobile-card"
+          >
+            <div class="text-3xl md:text-4xl mb-3 md:mb-4">📚</div>
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-3">
+              Education Support
+            </h3>
+            <p class="text-gray-600 mb-3 md:mb-4 mobile-text">
+              Providing quality education, scholarships, and learning materials
+              to underprivileged children. We run literacy programs and skill
+              development workshops.
+            </p>
+            <ul class="text-sm text-gray-500 space-y-1">
+              <li>• Free tutoring classes</li>
+              <li>• Scholarship programs</li>
+              <li>• Digital literacy training</li>
+            </ul>
+          </div>
+
+          <div
+            class="bg-gray-50 p-4 md:p-6 rounded-lg hover:shadow-lg transition-shadow mobile-card"
+          >
+            <div class="text-3xl md:text-4xl mb-3 md:mb-4">🏥</div>
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-3">
+              Health Camps
+            </h3>
+            <p class="text-gray-600 mb-3 md:mb-4 mobile-text">
+              Organizing free medical camps, health awareness programs, and
+              providing essential healthcare services to rural and urban
+              communities.
+            </p>
+            <ul class="text-sm text-gray-500 space-y-1">
+              <li>• Free medical checkups</li>
+              <li>• Vaccination drives</li>
+              <li>• Health awareness programs</li>
+            </ul>
+          </div>
+
+          <div
+            class="bg-gray-50 p-4 md:p-6 rounded-lg hover:shadow-lg transition-shadow mobile-card"
+          >
+            <div class="text-3xl md:text-4xl mb-3 md:mb-4">👩</div>
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-3">
+              Women Empowerment
+            </h3>
+            <p class="text-gray-600 mb-3 md:mb-4 mobile-text">
+              Empowering women through skill development, entrepreneurship
+              training, and creating opportunities for economic independence.
+            </p>
+            <ul class="text-sm text-gray-500 space-y-1">
+              <li>• Skill development workshops</li>
+              <li>• Microfinance support</li>
+              <li>• Self-help group formation</li>
+            </ul>
+          </div>
+
+          <div
+            class="bg-gray-50 p-4 md:p-6 rounded-lg hover:shadow-lg transition-shadow mobile-card"
+          >
+            <div class="text-3xl md:text-4xl mb-3 md:mb-4">🌱</div>
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-3">
+              Environmental Conservation
+            </h3>
+            <p class="text-gray-600 mb-3 md:mb-4 mobile-text">
+              Promoting environmental awareness, tree plantation drives, and
+              sustainable living practices in communities.
+            </p>
+            <ul class="text-sm text-gray-500 space-y-1">
+              <li>• Tree plantation drives</li>
+              <li>• Waste management programs</li>
+              <li>• Environmental awareness</li>
+            </ul>
+          </div>
+
+          <div
+            class="bg-gray-50 p-4 md:p-6 rounded-lg hover:shadow-lg transition-shadow mobile-card"
+          >
+            <div class="text-3xl md:text-4xl mb-3 md:mb-4">🍽️</div>
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-3">
+              Food Distribution
+            </h3>
+            <p class="text-gray-600 mb-3 md:mb-4 mobile-text">
+              Providing nutritious meals and food supplies to homeless
+              individuals, elderly, and families in need during emergencies.
+            </p>
+            <ul class="text-sm text-gray-500 space-y-1">
+              <li>• Daily meal programs</li>
+              <li>• Emergency food relief</li>
+              <li>• Nutrition awareness</li>
+            </ul>
+          </div>
+
+          <div
+            class="bg-gray-50 p-4 md:p-6 rounded-lg hover:shadow-lg transition-shadow mobile-card"
+          >
+            <div class="text-3xl md:text-4xl mb-3 md:mb-4">🏠</div>
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-3">
+              Community Development
+            </h3>
+            <p class="text-gray-600 mb-3 md:mb-4 mobile-text">
+              Building infrastructure, improving living conditions, and creating
+              sustainable development programs for rural communities.
+            </p>
+            <ul class="text-sm text-gray-500 space-y-1">
+              <li>• Infrastructure development</li>
+              <li>• Water & sanitation projects</li>
+              <li>• Community centers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section
+      id="donate"
+      class="py-12 md:py-16 bg-gradient-to-br from-orange-50 to-orange-100"
+    >
+      <div class="max-w-7xl mx-auto px-4 mobile-padding">
+        <div class="text-center mb-8 md:mb-12">
+          <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
+            Support Our Cause
+          </h2>
+          <div class="w-24 h-1 bg-ngo-orange mx-auto mb-4"></div>
+          <p class="text-gray-600 max-w-2xl mx-auto mobile-text">
+            Your generous donation helps us continue our mission of serving
+            humanity with compassion. Every contribution makes a difference.
+          </p>
+        </div>
+
+        <div
+          class="donation-highlight rounded-2xl p-4 md:p-8 max-w-4xl mx-auto"
+        >
+          <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+            <!-- PayPal Section -->
+            <div class="bg-white p-4 md:p-6 rounded-xl shadow-lg mobile-card">
+              <h3
+                class="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center"
+              >
+                💳 International Donations
+              </h3>
+              <p class="text-gray-600 text-center mb-4 md:mb-6 mobile-text">
+                Secure payments via PayPal
+              </p>
+              <div class="text-center">
+                <form
+                  action="https://www.paypal.com/donate"
+                  method="post"
+                  target="_top"
+                >
+                  <input
+                    type="hidden"
+                    name="hosted_button_id"
+                    value="SAMPLE_BUTTON_ID"
+                  />
+                  <button
+                    type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 md:px-8 rounded-full transition-colors w-full mb-4 mobile-button touch-button"
+                  >
+                    Donate with PayPal
+                  </button>
+                </form>
+                <p class="text-xs text-gray-500">
+                  Note: This is a demo PayPal button. Please contact us for
+                  actual donation setup.
+                </p>
+              </div>
+            </div>
+
+            <!-- UPI Section -->
+            <div class="bg-white p-4 md:p-6 rounded-xl shadow-lg mobile-card">
+              <h3
+                class="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center"
+              >
+                📱 UPI Donations (India)
+              </h3>
+
+              <!-- UPI ID Section -->
+              <div class="mb-4 md:mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >UPI ID:</label
+                >
+                <div class="flex items-center bg-gray-50 p-3 rounded-lg">
+                  <span
+                    id="upi-id"
+                    class="flex-1 font-mono text-ngo-orange font-semibold text-sm md:text-base"
+                    >hskss@upi</span
+                  >
+                  <button
+                    onclick="copyUpiId()"
+                    class="ml-2 bg-ngo-orange text-white px-3 py-2 rounded text-sm hover:bg-ngo-orange-dark transition-colors touch-button"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- QR Code Section -->
+              <div class="text-center mb-4 md:mb-6">
+                <p class="text-sm text-gray-600 mb-3">Scan QR Code to Pay:</p>
+                <div class="qr-code inline-block">
+                  <svg
+                    width="100"
+                    height="100"
+                    viewBox="0 0 120 120"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect width="120" height="120" fill="white" />
+                    <!-- QR Code pattern -->
+                    <g fill="black">
+                      <!-- Corner squares -->
+                      <rect x="10" y="10" width="30" height="30" />
+                      <rect x="80" y="10" width="30" height="30" />
+                      <rect x="10" y="80" width="30" height="30" />
+                      <!-- Inner corner squares -->
+                      <rect x="15" y="15" width="20" height="20" fill="white" />
+                      <rect x="85" y="15" width="20" height="20" fill="white" />
+                      <rect x="15" y="85" width="20" height="20" fill="white" />
+                      <rect x="20" y="20" width="10" height="10" />
+                      <rect x="90" y="20" width="10" height="10" />
+                      <rect x="20" y="90" width="10" height="10" />
+                      <!-- Sample data pattern -->
+                      <rect x="50" y="15" width="5" height="5" />
+                      <rect x="60" y="15" width="5" height="5" />
+                      <rect x="50" y="25" width="5" height="5" />
+                      <rect x="45" y="35" width="5" height="5" />
+                      <rect x="55" y="35" width="5" height="5" />
+                      <rect x="65" y="35" width="5" height="5" />
+                      <rect x="50" y="45" width="5" height="5" />
+                      <rect x="60" y="45" width="5" height="5" />
+                      <rect x="45" y="55" width="5" height="5" />
+                      <rect x="55" y="55" width="5" height="5" />
+                      <rect x="65" y="55" width="5" height="5" />
+                      <rect x="50" y="65" width="5" height="5" />
+                      <rect x="60" y="65" width="5" height="5" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- UPI Apps -->
+              <div class="space-y-3">
+                <button
+                  onclick="payWithUPI()"
+                  class="w-full bg-ngo-orange hover:bg-ngo-orange-dark text-white font-bold py-3 px-4 rounded-lg transition-colors mobile-button touch-button"
+                >
+                  📱 Pay with UPI App
+                </button>
+
+                <div class="grid grid-cols-3 gap-2">
+                  <button
+                    onclick="payWithPhonePe()"
+                    class="bg-purple-600 hover:bg-purple-700 text-white py-2 px-2 rounded text-xs md:text-sm transition-colors touch-button"
+                  >
+                    PhonePe
+                  </button>
+                  <button
+                    onclick="payWithGooglePay()"
+                    class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-2 rounded text-xs md:text-sm transition-colors touch-button"
+                  >
+                    Google Pay
+                  </button>
+                  <button
+                    onclick="payWithPaytm()"
+                    class="bg-blue-800 hover:bg-blue-900 text-white py-2 px-2 rounded text-xs md:text-sm transition-colors touch-button"
+                  >
+                    Paytm
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instructions -->
+          <div class="mt-6 md:mt-8 bg-white p-4 md:p-6 rounded-xl">
+            <h4 class="text-lg font-bold text-gray-900 mb-3 text-center">
+              💡 How to Donate
+            </h4>
+            <div
+              class="grid md:grid-cols-2 gap-4 md:gap-6 text-sm text-gray-600"
+            >
+              <div>
+                <h5 class="font-semibold text-ngo-orange mb-2">
+                  🖥️ Desktop Users:
+                </h5>
+                <ul class="space-y-1 mobile-text">
+                  <li>• Copy the UPI ID: hskss@upi</li>
+                  <li>• Open your UPI app on mobile</li>
+                  <li>• Enter the UPI ID and amount</li>
+                  <li>• Complete the payment</li>
+                </ul>
+              </div>
+              <div>
+                <h5 class="font-semibold text-ngo-orange mb-2">
+                  📱 Mobile Users:
+                </h5>
+                <ul class="space-y-1 mobile-text">
+                  <li>• Click "Pay with UPI App" button</li>
+                  <li>• Choose your preferred UPI app</li>
+                  <li>• Enter donation amount</li>
+                  <li>• Complete the secure payment</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 md:py-16 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 mobile-padding">
+        <div class="text-center mb-8 md:mb-12">
+          <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
+            Contact Us
+          </h2>
+          <div class="w-24 h-1 bg-ngo-orange mx-auto mb-4"></div>
+          <p class="text-gray-600 max-w-2xl mx-auto mobile-text">
+            Get in touch with us to learn more about our work or to get involved
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+          <!-- Contact Information -->
+          <div class="mobile-card">
+            <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-6">
+              Get In Touch
+            </h3>
+
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div class="bg-ngo-orange p-3 rounded-full mr-4 flex-shrink-0">
+                  <svg
+                    class="w-5 h-5 md:w-6 md:h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-900">Address</h4>
+                  <p class="text-gray-600 mobile-text">
+                    Hare Ka Shara Seva Samiti<br />Main Road, Bhanpura<br />Madhya
+                    Pradesh, India
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div class="bg-ngo-orange p-3 rounded-full mr-4 flex-shrink-0">
+                  <svg
+                    class="w-5 h-5 md:w-6 md:h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-900">Email</h4>
+                  <p class="text-gray-600 mobile-text">
+                    info@hkss-bhanpura.org<br />contact@hkss-bhanpura.org
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start">
+                <div class="bg-ngo-orange p-3 rounded-full mr-4 flex-shrink-0">
+                  <svg
+                    class="w-5 h-5 md:w-6 md:h-6 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-900">Phone</h4>
+                  <p class="text-gray-600 mobile-text">
+                    <a href="tel:+919876543210" class="hover:text-ngo-orange"
+                      >+91 98765 43210</a
+                    ><br />
+                    <a href="tel:+918765432109" class="hover:text-ngo-orange"
+                      >+91 87654 32109</a
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg mobile-card">
+            <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-6">
+              Send us a Message
+            </h3>
+            <form id="contact-form" class="space-y-4 md:space-y-6">
+              <div>
+                <label
+                  for="name"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Full Name</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ngo-orange focus:border-transparent mobile-input"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="email"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Email Address</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ngo-orange focus:border-transparent mobile-input"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="phone"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Phone Number</label
+                >
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ngo-orange focus:border-transparent mobile-input"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="subject"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Subject</label
+                >
+                <select
+                  id="subject"
+                  name="subject"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ngo-orange focus:border-transparent mobile-input"
+                >
+                  <option value="">Select a subject</option>
+                  <option value="volunteer">Volunteer Opportunity</option>
+                  <option value="donation">Donation Inquiry</option>
+                  <option value="partnership">Partnership</option>
+                  <option value="general">General Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="message"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  >Message</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ngo-orange focus:border-transparent mobile-input"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-ngo-orange hover:bg-ngo-orange-dark text-white font-bold py-3 px-6 rounded-lg transition-colors mobile-button touch-button"
+              >
+                Send Message
+              </button>
+            </form>
+            <p class="text-xs text-gray-500 mt-4 text-center">
+              Note: This is a demo form. Messages are not actually sent.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+      <div class="max-w-7xl mx-auto px-4 mobile-padding">
+        <div class="text-center">
+          <h3 class="text-xl md:text-2xl font-bold text-ngo-orange mb-4">
+            Hare Ka Shara Seva Samiti, Bhanpura
+          </h3>
+          <p class="text-gray-300 mb-4 mobile-text">
+            Serving Humanity with Compassion
+          </p>
+          <div class="flex flex-wrap justify-center gap-4 md:gap-6 mb-6">
+            <a
+              href="#home"
+              class="text-gray-300 hover:text-ngo-orange transition-colors touch-button"
+              >Home</a
+            >
+            <a
+              href="#about"
+              class="text-gray-300 hover:text-ngo-orange transition-colors touch-button"
+              >About</a
+            >
+            <a
+              href="#projects"
+              class="text-gray-300 hover:text-ngo-orange transition-colors touch-button"
+              >Projects</a
+            >
+            <a
+              href="#donate"
+              class="text-gray-300 hover:text-ngo-orange transition-colors touch-button"
+              >Donate</a
+            >
+            <a
+              href="#contact"
+              class="text-gray-300 hover:text-ngo-orange transition-colors touch-button"
+              >Contact</a
+            >
+          </div>
+          <div class="border-t border-gray-700 pt-6">
+            <p class="text-gray-400 text-sm mobile-text">
+              &copy; 2025 Hare Ka Shara Seva Samiti, Bhanpura. All rights
+              reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      document
+        .getElementById("mobile-menu-btn")
+        .addEventListener("click", function () {
+          const mobileMenu = document.getElementById("mobile-menu");
+          mobileMenu.classList.toggle("hidden");
+        });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+            // Close mobile menu if open
+            document.getElementById("mobile-menu").classList.add("hidden");
+          }
+        });
+      });
+
+      // Copy UPI ID function with better mobile feedback
+      function copyUpiId() {
+        const upiId = document.getElementById("upi-id").textContent;
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(upiId)
+            .then(function () {
+              showToast("UPI ID copied: " + upiId);
+            })
+            .catch(function () {
+              fallbackCopyTextToClipboard(upiId);
+            });
+        } else {
+          fallbackCopyTextToClipboard(upiId);
+        }
+      }
+
+      function fallbackCopyTextToClipboard(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        textArea.style.top = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+          document.execCommand("copy");
+          showToast("UPI ID copied: " + text);
+        } catch (err) {
+          showToast("Please manually copy: " + text);
+        }
+
+        document.body.removeChild(textArea);
+      }
+
+      function showToast(message) {
+        // Create toast notification
+        const toast = document.createElement("div");
+        toast.className =
+          "fixed top-20 left-1/2 transform -translate-x-1/2 bg-ngo-orange text-white px-4 py-2 rounded-lg shadow-lg z-50 text-sm";
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 3000);
+      }
+
+      // UPI payment functions with better mobile handling
+      function payWithUPI() {
+        const upiUrl =
+          "upi://pay?pa=hskss@upi&pn=Hare Ka Shara Seva Samiti&cu=INR";
+
+        // Try to open UPI app
+        window.location.href = upiUrl;
+
+        // Fallback message after a delay
+        setTimeout(() => {
+          showToast("If UPI app didn't open, please copy UPI ID manually");
+        }, 2000);
+      }
+
+      function payWithPhonePe() {
+        const phonepeUrl =
+          "phonepe://pay?pa=hskss@upi&pn=Hare Ka Shara Seva Samiti&cu=INR";
+        window.location.href = phonepeUrl;
+
+        setTimeout(() => {
+          showToast('If PhonePe didn\'t open, try "Pay with UPI App" button');
+        }, 2000);
+      }
+
+      function payWithGooglePay() {
+        const gpayUrl =
+          "tez://upi/pay?pa=hskss@upi&pn=Hare Ka Shara Seva Samiti&cu=INR";
+        window.location.href = gpayUrl;
+
+        setTimeout(() => {
+          showToast(
+            'If Google Pay didn\'t open, try "Pay with UPI App" button'
+          );
+        }, 2000);
+      }
+
+      function payWithPaytm() {
+        const paytmUrl =
+          "paytmmp://pay?pa=hskss@upi&pn=Hare Ka Shara Seva Samiti&cu=INR";
+        window.location.href = paytmUrl;
+
+        setTimeout(() => {
+          showToast('If Paytm didn\'t open, try "Pay with UPI App" button');
+        }, 2000);
+      }
+
+      // Contact form submission with mobile-friendly feedback
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Get form data
+          const formData = new FormData(this);
+          const name = formData.get("name");
+          const email = formData.get("email");
+
+          // Show success message
+          showToast(`Thank you ${name}! We'll contact you at ${email} soon.`);
+
+          // Reset form
+          this.reset();
+        });
+
+      // Add scroll effect to navbar
+      let lastScrollTop = 0;
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector("nav");
+        const currentScroll =
+          window.pageYOffset || document.documentElement.scrollTop;
+
+        if (currentScroll > 100) {
+          navbar.classList.add("shadow-lg");
+        } else {
+          navbar.classList.remove("shadow-lg");
+        }
+
+        lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+      });
+
+      // Prevent zoom on input focus for iOS
+      document.addEventListener("touchstart", function () {}, true);
+
+      // Add haptic feedback for mobile (if supported)
+      function addHapticFeedback() {
+        if ("vibrate" in navigator) {
+          navigator.vibrate(50);
+        }
+      }
+
+      // Add haptic feedback to important buttons
+      document.querySelectorAll(".touch-button").forEach((button) => {
+        button.addEventListener("click", addHapticFeedback);
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9786dd15e231ff67',t:'MTc1Njc1MTY4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
